@@ -1,0 +1,1435 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GestBev Enterprise - Gestion Professionnelle des Boissons</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&family=Playfair+Display:wght@700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #0f172a;
+            --primary-light: #1e293b;
+            --accent: #f59e0b;
+            --accent-dark: #d97706;
+            --success: #10b981;
+            --warning: #ef4444;
+            --info: #3b82f6;
+            --light: #f8fafc;
+            --text: #1e293b;
+            --text-light: #64748b;
+            --border: #e2e8f0;
+            --shadow: 0 10px 40px rgba(15, 23, 42, 0.15);
+            --shadow-lg: 0 20px 60px rgba(15, 23, 42, 0.2);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1a1f35 50%, #2d3e50 100%);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 10px rgba(245, 158, 11, 0.3); }
+            50% { box-shadow: 0 0 30px rgba(245, 158, 11, 0.6); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hidden { display: none !important; }
+
+        /* ========== LOGIN ========== */
+        .login-page {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .login-container {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 50px;
+            align-items: center;
+            max-width: 1100px;
+            width: 100%;
+        }
+
+        .login-brand {
+            color: white;
+            animation: slideInLeft 0.8s ease-out;
+        }
+
+        .login-brand h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 72px;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--accent) 0%, #fbbf24 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .login-brand .subtitle {
+            font-size: 18px;
+            opacity: 0.95;
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+
+        .feature-list {
+            list-style: none;
+        }
+
+        .feature-list li {
+            font-size: 15px;
+            margin-bottom: 12px;
+            opacity: 0.9;
+            padding-left: 30px;
+            position: relative;
+        }
+
+        .feature-list li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: 700;
+            font-size: 18px;
+        }
+
+        .login-box {
+            background: linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(248,250,252,0.95) 100%);
+            backdrop-filter: blur(20px);
+            padding: 50px;
+            border-radius: 25px;
+            box-shadow: var(--shadow-lg);
+            animation: fadeInUp 0.8s ease-out 0.2s backwards;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .login-box h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .login-box .subtitle {
+            color: var(--text-light);
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            font-size: 14px;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%);
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--accent);
+            background: white;
+            box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+            color: white;
+            margin-bottom: 15px;
+            box-shadow: 0 10px 30px rgba(245, 158, 11, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(245, 158, 11, 0.4);
+        }
+
+        .demo-accounts {
+            margin-top: 25px;
+            padding-top: 25px;
+            border-top: 2px solid var(--border);
+        }
+
+        .demo-accounts h4 {
+            color: var(--primary);
+            font-size: 12px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .demo-btn {
+            display: block;
+            padding: 10px 12px;
+            background: linear-gradient(135deg, var(--info) 0%, #2563eb 100%);
+            color: white;
+            border: none;
+            margin-bottom: 8px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-family: 'Poppins', sans-serif;
+            text-align: left;
+            transition: all 0.3s;
+            border-left: 4px solid var(--accent);
+        }
+
+        .demo-btn:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(245, 158, 11, 0.3);
+        }
+
+        .alert {
+            padding: 14px 16px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border-left: 5px solid;
+            font-size: 13px;
+            animation: slideDown 0.4s ease-out;
+        }
+
+        .alert-error {
+            background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+            border-color: var(--warning);
+            color: #7f1d1d;
+        }
+
+        .alert-success {
+            background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+            border-color: var(--success);
+            color: #065f46;
+        }
+
+        /* ========== APP ========== */
+        .app {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0f172a 0%, #1a1f35 50%, #2d3e50 100%);
+        }
+
+        .header {
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.95) 0%, rgba(30, 41, 59, 0.95) 100%);
+            backdrop-filter: blur(20px);
+            padding: 20px 35px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            flex-wrap: wrap;
+            gap: 20px;
+            border-bottom: 1px solid rgba(245, 158, 11, 0.2);
+            animation: slideInLeft 0.5s ease-out;
+        }
+
+        .header-title {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .header-logo {
+            font-size: 40px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .header-title h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            background: linear-gradient(135deg, var(--accent) 0%, #fbbf24 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 0;
+        }
+
+        .header-user {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .user-info {
+            text-align: right;
+            color: white;
+        }
+
+        .user-name {
+            font-weight: 700;
+            font-size: 15px;
+        }
+
+        .user-role {
+            font-size: 11px;
+            color: var(--accent);
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .user-badge {
+            font-size: 28px;
+        }
+
+        .btn-logout {
+            padding: 10px 20px;
+            background: linear-gradient(135deg, var(--warning) 0%, #dc2626 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 12px;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-logout:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(239, 68, 68, 0.3);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 25px;
+        }
+
+        .welcome {
+            background: linear-gradient(135deg, var(--primary-light) 0%, #334155 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 20px;
+            margin-bottom: 40px;
+            animation: fadeInUp 0.6s ease-out;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(245, 158, 11, 0.2);
+        }
+
+        .welcome h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(248,250,252,0.95) 100%);
+            padding: 28px;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            border-left: 6px solid var(--accent);
+            animation: fadeInUp 0.6s ease-out;
+            transition: all 0.3s;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.5);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 50px rgba(245, 158, 11, 0.2);
+            border-color: var(--accent);
+        }
+
+        .stat-card h3 {
+            color: var(--text-light);
+            font-size: 12px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .stat-card .value {
+            font-size: 40px;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            border-bottom: 3px solid rgba(255,255,255,0.1);
+            flex-wrap: wrap;
+            padding-bottom: 0;
+            overflow-x: auto;
+        }
+
+        .tab-btn {
+            padding: 15px 25px;
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 13px;
+            color: rgba(255,255,255,0.6);
+            text-transform: uppercase;
+            font-family: 'Poppins', sans-serif;
+            border-bottom: 4px solid transparent;
+            margin-bottom: -3px;
+            transition: all 0.3s;
+            letter-spacing: 0.5px;
+        }
+
+        .tab-btn:hover {
+            color: white;
+        }
+
+        .tab-btn.active {
+            color: white;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+            border-bottom-color: var(--accent);
+            border-radius: 10px 10px 0 0;
+            padding: 15px 25px;
+            box-shadow: 0 5px 15px rgba(245, 158, 11, 0.3);
+        }
+
+        .form-container {
+            background: linear-gradient(135deg, rgba(255,255,255,0.97) 0%, rgba(248,250,252,0.97) 100%);
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            animation: fadeInUp 0.6s ease-out;
+            border: 1px solid rgba(255,255,255,0.5);
+            backdrop-filter: blur(10px);
+        }
+
+        .form-container h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            color: var(--primary);
+            margin-bottom: 30px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 0;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            font-size: 14px;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%);
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            background: white;
+            box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, var(--success) 0%, #059669 100%);
+            color: white;
+            padding: 12px 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(16, 185, 129, 0.3);
+        }
+
+        .btn-success:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(16, 185, 129, 0.4);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, rgba(248,250,252,1) 0%, rgba(241,245,249,1) 100%);
+            color: var(--primary);
+            border: 2px solid var(--border);
+            padding: 12px 30px;
+        }
+
+        .btn-secondary:hover {
+            background: var(--border);
+            border-color: var(--primary);
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+
+        .table-container {
+            background: linear-gradient(135deg, rgba(255,255,255,0.97) 0%, rgba(248,250,252,0.97) 100%);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            overflow-x: auto;
+            animation: fadeInUp 0.6s ease-out;
+            border: 1px solid rgba(255,255,255,0.5);
+            backdrop-filter: blur(10px);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        th {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            padding: 16px;
+            text-align: left;
+            font-weight: 700;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        td {
+            padding: 14px 16px;
+            border-bottom: 2px solid var(--border);
+        }
+
+        tr:hover {
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.97) 0%, rgba(248,250,252,0.97) 100%);
+            border-radius: 16px;
+            color: var(--text-light);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, var(--warning) 0%, #dc2626 100%);
+            color: white;
+            padding: 6px 12px;
+            font-size: 11px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-danger:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 10px rgba(239, 68, 68, 0.3);
+        }
+
+        .btn-edit {
+            background: linear-gradient(135deg, var(--info) 0%, #1e40af 100%);
+            color: white;
+            padding: 6px 12px;
+            font-size: 11px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-right: 5px;
+            transition: all 0.3s;
+        }
+
+        .btn-edit:hover {
+            transform: translateY(-2px);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .badge-pending {
+            background: linear-gradient(135deg, #fef3c7 0%, #fcd34d 100%);
+            color: #92400e;
+        }
+
+        .badge-success {
+            background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+            color: #065f46;
+        }
+
+        .badge-info {
+            background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+            color: #1e40af;
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 16px 24px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: var(--shadow-lg);
+            animation: slideDown 0.4s ease-out;
+            z-index: 1000;
+            border-left: 5px solid var(--success);
+        }
+
+        .notification.error {
+            border-left-color: var(--warning);
+        }
+
+        @media (max-width: 768px) {
+            .login-container {
+                grid-template-columns: 1fr;
+            }
+
+            .login-brand {
+                display: none;
+            }
+
+            .login-box {
+                padding: 30px;
+            }
+
+            .header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .tabs {
+                overflow-x: auto;
+            }
+
+            table {
+                font-size: 11px;
+            }
+
+            th, td {
+                padding: 10px;
+            }
+
+            .header-logo {
+                font-size: 30px;
+            }
+
+            .header-title h1 {
+                font-size: 20px;
+            }
+
+            .login-brand h1 {
+                font-size: 48px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="app"></div>
+
+    <script>
+        // ============ DONNÉES ============
+        const BOISSONS = [
+            { id: 1, nom: 'Ninoises', casier: 12, prixAchat: 5583, prixVente: 5650, stock: 50, emoji: '🍺' },
+            { id: 2, nom: 'Flag', casier: 12, prixAchat: 5573, prixVente: 5800, stock: 45, emoji: '🍺' },
+            { id: 3, nom: 'Beaufort 12', casier: 12, prixAchat: 9202, prixVente: 6900, stock: 30, emoji: '🍻' },
+            { id: 4, nom: 'Castel', casier: 12, prixAchat: 5800, prixVente: 6200, stock: 40, emoji: '🍺' },
+            { id: 5, nom: 'Topel', casier: 12, prixAchat: 9004, prixVente: 10000, stock: 25, emoji: '🍻' },
+            { id: 6, nom: 'Panachés', casier: 12, prixAchat: 6158, prixVente: 7603, stock: 35, emoji: '🍹' },
+            { id: 7, nom: 'Sucreries Mix', casier: 12, prixAchat: 5900, prixVente: 6500, stock: 55, emoji: '🥤' },
+            { id: 8, nom: 'Beaufort 24', casier: 24, prixAchat: 6500, prixVente: 7000, stock: 20, emoji: '🍻' },
+            { id: 9, nom: 'EKU', casier: 12, prixAchat: 10342, prixVente: 10400, stock: 15, emoji: '🍺' },
+            { id: 10, nom: 'Guinness', casier: 12, prixAchat: 11160, prixVente: 11900, stock: 10, emoji: '🍺' },
+        ];
+
+        const EMPLOYES = [
+            { id: 1, nom: 'Marie', code: '1234', role: 'vendeuse', directeur: false },
+            { id: 2, nom: 'Jean', code: '5678', role: 'livreur', directeur: false },
+            { id: 3, nom: 'Ahmed', code: '9999', role: 'directeur général', directeur: true },
+            { id: 4, nom: 'Lisa', code: '8888', role: 'directeur adjoint', directeur: true }
+        ];
+
+        // ============ STATE ============
+        let state = {
+            user: null,
+            boissons: JSON.parse(localStorage.getItem('boissons')) || BOISSONS,
+            employes: JSON.parse(localStorage.getItem('employes')) || EMPLOYES,
+            rapports: JSON.parse(localStorage.getItem('rapports')) || [],
+            commandes: JSON.parse(localStorage.getItem('commandes')) || [],
+            factures: JSON.parse(localStorage.getItem('factures')) || [],
+            message: null,
+            currentTab: 'home',
+            notification: null
+        };
+
+        // ============ SAVE ============
+        function saveData() {
+            localStorage.setItem('boissons', JSON.stringify(state.boissons));
+            localStorage.setItem('employes', JSON.stringify(state.employes));
+            localStorage.setItem('rapports', JSON.stringify(state.rapports));
+            localStorage.setItem('commandes', JSON.stringify(state.commandes));
+            localStorage.setItem('factures', JSON.stringify(state.factures));
+            render();
+        }
+
+        // ============ NOTIFICATIONS ============
+        function showNotification(text, type = 'success') {
+            state.notification = { text, type };
+            setTimeout(() => { state.notification = null; render(); }, 4000);
+        }
+
+        // ============ RENDER ============
+        function render() {
+            const app = document.getElementById('app');
+            
+            if (!state.user) {
+                app.innerHTML = renderLogin();
+            } else {
+                app.innerHTML = renderApp();
+            }
+
+            attachEventListeners();
+        }
+
+        function renderLogin() {
+            return `
+                <div class="login-page">
+                    <div class="login-container">
+                        <div class="login-brand">
+                            <h1>🍺 GestBev</h1>
+                            <p class="subtitle">Gestion Professionnelle Intelligente des Boissons</p>
+                            <ul class="feature-list">
+                                <li>Rapports en temps réel</li>
+                                <li>Commandes automatiques</li>
+                                <li>Facturation instantanée</li>
+                                <li>Synchronisation 100% live</li>
+                                <li>Gestion complète des stocks</li>
+                            </ul>
+                        </div>
+                        <div class="login-box">
+                            <h2>Bienvenue</h2>
+                            <p class="subtitle">Accédez à votre tableau de bord professionnel</p>
+                            ${state.message ? `<div class="alert alert-${state.message.type}">${state.message.text}</div>` : ''}
+                            
+                            <div class="form-group">
+                                <label>Nom d'utilisateur</label>
+                                <input type="text" id="login-nom" placeholder="Ex: Ahmed">
+                            </div>
+                            <div class="form-group">
+                                <label>Code d'accès</label>
+                                <input type="password" id="login-code" placeholder="••••">
+                            </div>
+                            <button class="btn btn-primary" onclick="handleLogin()">Connexion Sécurisée</button>
+
+                            <div class="demo-accounts">
+                                <h4>👤 Comptes de démonstration</h4>
+                                ${state.employes.map(e => `
+                                    <button class="demo-btn" onclick="fillDemo('${e.nom}', '${e.code}')">${e.nom} • ${e.code}</button>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderApp() {
+            const isDirector = state.user.directeur;
+            
+            return `
+                <div class="app">
+                    <div class="header">
+                        <div class="header-title">
+                            <span class="header-logo">🍺</span>
+                            <h1>GestBev Enterprise</h1>
+                        </div>
+                        <div class="header-user">
+                            <div class="user-info">
+                                <div class="user-name">${state.user.nom}</div>
+                                <div class="user-role">${state.user.role}</div>
+                            </div>
+                            <span class="user-badge">${state.user.directeur ? '👨‍💼' : '👤'}</span>
+                            <button class="btn-logout" onclick="handleLogout()">Déconnexion</button>
+                        </div>
+                    </div>
+
+                    ${state.notification ? `
+                        <div class="notification ${state.notification.type === 'error' ? 'error' : ''}">
+                            ${state.notification.type === 'success' ? '✅' : '❌'} ${state.notification.text}
+                        </div>
+                    ` : ''}
+
+                    <div class="container">
+                        <div class="welcome">
+                            <h2>👋 Bienvenue ${state.user.nom}</h2>
+                            <p>Plateforme professionnelle de gestion - Données synchronisées en temps réel</p>
+                        </div>
+
+                        ${isDirector ? renderDirectorDashboard() : renderEmployeePage()}
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderDirectorDashboard() {
+            const totalVentes = state.commandes.filter(c => c.statut === 'livrée').reduce((s, c) => s + c.montant, 0);
+            const commandesEnCours = state.commandes.filter(c => c.statut === 'en_cours').length;
+            const valStock = state.boissons.reduce((s, b) => s + (b.prixAchat * b.stock), 0);
+            const totalRapports = state.rapports.length;
+
+            return `
+                ${state.currentTab === 'home' ? `
+                    <div class="dashboard-grid">
+                        <div class="stat-card">
+                            <h3>💰 Chiffre d'affaires</h3>
+                            <div class="value">${totalVentes.toLocaleString('fr-FR')}</div>
+                        </div>
+                        <div class="stat-card">
+                            <h3>📦 Boissons</h3>
+                            <div class="value">${state.boissons.length}</div>
+                        </div>
+                        <div class="stat-card">
+                            <h3>🚚 En cours</h3>
+                            <div class="value">${commandesEnCours}</div>
+                        </div>
+                        <div class="stat-card">
+                            <h3>📋 Rapports</h3>
+                            <div class="value">${totalRapports}</div>
+                        </div>
+                        <div class="stat-card">
+                            <h3>📊 Commandes Total</h3>
+                            <div class="value">${state.commandes.length}</div>
+                        </div>
+                        <div class="stat-card">
+                            <h3>💎 Valeur Stock</h3>
+                            <div class="value">${(valStock / 1000).toFixed(0)}K</div>
+                        </div>
+                    </div>
+                ` : ''}
+
+                <div class="tabs">
+                    <button class="tab-btn ${state.currentTab === 'home' ? 'active' : ''}" onclick="setTab('home')">📊 Tableau de Bord</button>
+                    <button class="tab-btn ${state.currentTab === 'rapports' ? 'active' : ''}" onclick="setTab('rapports')">📋 Rapports</button>
+                    <button class="tab-btn ${state.currentTab === 'commandes' ? 'active' : ''}" onclick="setTab('commandes')">🚚 Commandes</button>
+                    <button class="tab-btn ${state.currentTab === 'factures' ? 'active' : ''}" onclick="setTab('factures')">💳 Factures</button>
+                    <button class="tab-btn ${state.currentTab === 'boissons' ? 'active' : ''}" onclick="setTab('boissons')">🍺 Boissons</button>
+                    <button class="tab-btn ${state.currentTab === 'employes' ? 'active' : ''}" onclick="setTab('employes')">👥 Employés</button>
+                </div>
+
+                ${state.currentTab === 'rapports' ? renderRapportsTab() : ''}
+                ${state.currentTab === 'commandes' ? renderCommandesTab() : ''}
+                ${state.currentTab === 'factures' ? renderFacturesTab() : ''}
+                ${state.currentTab === 'boissons' ? renderBoissonsTab() : ''}
+                ${state.currentTab === 'employes' ? renderEmployesTab() : ''}
+            `;
+        }
+
+        function renderEmployeePage() {
+            return `
+                <div class="tabs">
+                    <button class="tab-btn ${state.currentTab === 'rapport' ? 'active' : ''}" onclick="setTab('rapport')">📝 Créer Rapport</button>
+                    <button class="tab-btn ${state.currentTab === 'mescommandes' ? 'active' : ''}" onclick="setTab('mescommandes')">📦 Mes Commandes</button>
+                </div>
+
+                ${state.currentTab === 'rapport' ? renderFormRapport() : ''}
+                ${state.currentTab === 'mescommandes' ? renderMesCommandes() : ''}
+            `;
+        }
+
+        function renderFormRapport() {
+            return `
+                <div class="form-container">
+                    <h2>📝 Créer un Rapport de Vente</h2>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Client</label>
+                            <input type="text" id="rapport-client" placeholder="Nom du client">
+                        </div>
+                        <div class="form-group">
+                            <label>Boisson</label>
+                            <select id="rapport-boisson">
+                                <option value="">-- Sélectionner --</option>
+                                ${state.boissons.map(b => `<option value="${b.id}">${b.emoji} ${b.nom}</option>`).join('')}
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Quantité</label>
+                            <input type="number" id="rapport-quantite" min="1">
+                        </div>
+                        <div class="form-group">
+                            <label>Prix Unitaire (F)</label>
+                            <input type="number" id="rapport-prix">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Paiement</label>
+                            <select id="rapport-paiement">
+                                <option>Espèces</option>
+                                <option>Mobile Money</option>
+                                <option>Crédit</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Zone de Livraison</label>
+                            <select id="rapport-zone">
+                                <option value="">-- Sélectionner --</option>
+                                <option>Cotonou Centre</option>
+                                <option>Cotonou Sud</option>
+                                <option>Cotonou Nord</option>
+                                <option>Abomey-Calavi</option>
+                                <option>Allada</option>
+                                <option>Ouidah</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="btn-group">
+                        <button class="btn btn-success" onclick="submitRapport()">✅ Envoyer Rapport</button>
+                        <button class="btn btn-secondary" onclick="resetRapport()">Réinitialiser</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderRapportsTab() {
+            if (state.rapports.length === 0) {
+                return '<div class="empty-state"><p>📭 Aucun rapport enregistré</p></div>';
+            }
+            return `
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Vendeur</th>
+                                <th>Client</th>
+                                <th>Boisson</th>
+                                <th>Quantité</th>
+                                <th>Montant</th>
+                                <th>Paiement</th>
+                                <th>Statut</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${state.rapports.map(r => `
+                                <tr>
+                                    <td>${r.date}</td>
+                                    <td>${r.vendeur}</td>
+                                    <td>${r.client}</td>
+                                    <td>${r.boisson}</td>
+                                    <td>${r.quantite}</td>
+                                    <td><strong>${r.montant.toLocaleString('fr-FR')} F</strong></td>
+                                    <td>${r.paiement}</td>
+                                    <td><span class="badge badge-success">✅ Traité</span></td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            `;
+        }
+
+        function renderCommandesTab() {
+            if (state.commandes.length === 0) {
+                return '<div class="empty-state"><p>📭 Aucune commande</p></div>';
+            }
+            return `
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Ref.</th>
+                                <th>Date</th>
+                                <th>Client</th>
+                                <th>Boisson</th>
+                                <th>Quantité</th>
+                                <th>Montant</th>
+                                <th>Statut</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${state.commandes.map(c => `
+                                <tr>
+                                    <td><strong>${c.ref}</strong></td>
+                                    <td>${c.date}</td>
+                                    <td>${c.client}</td>
+                                    <td>${c.boisson}</td>
+                                    <td>${c.quantite}</td>
+                                    <td><strong>${c.montant.toLocaleString('fr-FR')} F</strong></td>
+                                    <td>
+                                        ${c.statut === 'en_attente' ? '<span class="badge badge-pending">⏳ En attente</span>' : ''}
+                                        ${c.statut === 'en_cours' ? '<span class="badge badge-info">🚚 En cours</span>' : ''}
+                                        ${c.statut === 'livrée' ? '<span class="badge badge-success">✅ Livrée</span>' : ''}
+                                    </td>
+                                    <td>
+                                        ${c.statut !== 'livrée' ? `<button class="btn btn-edit" onclick="updateCommandeStatus('${c.ref}', 'en_cours')">En cours</button>` : ''}
+                                        ${c.statut !== 'livrée' ? `<button class="btn btn-success" onclick="updateCommandeStatus('${c.ref}', 'livrée')">Livrée</button>` : '<span style="color: green; font-weight: 700;">✅ Complétée</span>'}
+                                    </td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            `;
+        }
+
+        function renderFacturesTab() {
+            if (state.factures.length === 0) {
+                return '<div class="empty-state"><p>📭 Aucune facture</p></div>';
+            }
+            return `
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>N° Facture</th>
+                                <th>Date</th>
+                                <th>Client</th>
+                                <th>Montant</th>
+                                <th>Paiement</th>
+                                <th>Statut</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${state.factures.map(f => `
+                                <tr>
+                                    <td><strong>${f.num}</strong></td>
+                                    <td>${f.date}</td>
+                                    <td>${f.client}</td>
+                                    <td><strong>${f.montant.toLocaleString('fr-FR')} F</strong></td>
+                                    <td>${f.paiement}</td>
+                                    <td><span class="badge badge-success">✅ Facturé</span></td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            `;
+        }
+
+        function renderBoissonsTab() {
+            return `
+                <button class="btn btn-success" onclick="showAddBoisson()" style="margin-bottom: 20px;">➕ Ajouter Boisson</button>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Boisson</th>
+                                <th>Casier</th>
+                                <th>Achat</th>
+                                <th>Vente</th>
+                                <th>Stock</th>
+                                <th>Statut</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${state.boissons.map(b => `
+                                <tr>
+                                    <td><strong>${b.emoji} ${b.nom}</strong></td>
+                                    <td>${b.casier}</td>
+                                    <td>${b.prixAchat.toLocaleString('fr-FR')} F</td>
+                                    <td>${b.prixVente.toLocaleString('fr-FR')} F</td>
+                                    <td><strong>${b.stock}</strong></td>
+                                    <td><span class="badge ${b.stock < 20 ? 'badge-pending' : 'badge-success'}">${b.stock < 20 ? '⚠️ Faible' : '✅ OK'}</span></td>
+                                    <td><button class="btn btn-danger" onclick="deleteBoisson(${b.id})">🗑️</button></td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            `;
+        }
+
+        function renderEmployesTab() {
+            return `
+                <button class="btn btn-success" onclick="showAddEmploye()" style="margin-bottom: 20px;">➕ Ajouter Employé</button>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Nom</th>
+                                <th>Code</th>
+                                <th>Rôle</th>
+                                <th>Accès</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${state.employes.map(e => `
+                                <tr>
+                                    <td><strong>${e.directeur ? '👨‍💼' : '👤'} ${e.nom}</strong></td>
+                                    <td><strong>${e.code}</strong></td>
+                                    <td>${e.role}</td>
+                                    <td>${e.directeur ? '✅ Complet' : '⚠️ Personnel'}</td>
+                                    <td>
+                                        <button class="btn btn-edit" onclick="editEmploye(${e.id})">✏️</button>
+                                        <button class="btn btn-danger" onclick="deleteEmploye(${e.id})">🗑️</button>
+                                    </td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            `;
+        }
+
+        function renderMesCommandes() {
+            const mesCommandes = state.commandes.filter(c => c.vendeur === state.user.nom);
+            if (mesCommandes.length === 0) {
+                return '<div class="empty-state"><p>📭 Vous n\'avez pas encore créé de commandes</p></div>';
+            }
+            return `
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Ref.</th>
+                                <th>Client</th>
+                                <th>Boisson</th>
+                                <th>Quantité</th>
+                                <th>Montant</th>
+                                <th>Statut</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${mesCommandes.map(c => `
+                                <tr>
+                                    <td><strong>${c.ref}</strong></td>
+                                    <td>${c.client}</td>
+                                    <td>${c.boisson}</td>
+                                    <td>${c.quantite}</td>
+                                    <td><strong>${c.montant.toLocaleString('fr-FR')} F</strong></td>
+                                    <td>
+                                        ${c.statut === 'en_attente' ? '<span class="badge badge-pending">⏳ En attente</span>' : ''}
+                                        ${c.statut === 'en_cours' ? '<span class="badge badge-info">🚚 En cours</span>' : ''}
+                                        ${c.statut === 'livrée' ? '<span class="badge badge-success">✅ Livrée</span>' : ''}
+                                    </td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            `;
+        }
+
+        // ============ ACTIONS ============
+        function handleLogin() {
+            const nom = document.getElementById('login-nom').value;
+            const code = document.getElementById('login-code').value;
+            const emp = state.employes.find(e => e.nom.toLowerCase() === nom.toLowerCase() && e.code === code);
+            
+            if (emp) {
+                state.user = emp;
+                state.message = null;
+                state.currentTab = 'home';
+                render();
+            } else {
+                state.message = { type: 'error', text: 'Identifiants incorrects !' };
+                setTimeout(() => { state.message = null; render(); }, 3000);
+            }
+        }
+
+        function fillDemo(nom, code) {
+            document.getElementById('login-nom').value = nom;
+            document.getElementById('login-code').value = code;
+        }
+
+        function handleLogout() {
+            state.user = null;
+            state.currentTab = 'home';
+            render();
+        }
+
+        function setTab(tab) {
+            state.currentTab = tab;
+            render();
+        }
+
+        function submitRapport() {
+            const client = document.getElementById('rapport-client').value;
+            const boissonId = parseInt(document.getElementById('rapport-boisson').value);
+            const quantite = parseInt(document.getElementById('rapport-quantite').value);
+            const prix = parseFloat(document.getElementById('rapport-prix').value);
+            const paiement = document.getElementById('rapport-paiement').value;
+            const zone = document.getElementById('rapport-zone').value;
+
+            if (!client || !boissonId || !quantite || !prix || !zone) {
+                showNotification('Remplissez tous les champs requis !', 'error');
+                return;
+            }
+
+            const boisson = state.boissons.find(b => b.id === boissonId);
+            const montant = prix * quantite;
+
+            // Créer le rapport
+            state.rapports.push({
+                id: state.rapports.length + 1,
+                date: new Date().toLocaleString('fr-FR'),
+                vendeur: state.user.nom,
+                client,
+                boisson: boisson.nom,
+                quantite,
+                montant,
+                paiement,
+                zone
+            });
+
+            // Créer la commande automatiquement
+            const refCommande = 'CMD-' + (state.commandes.length + 1).toString().padStart(4, '0');
+            state.commandes.push({
+                id: state.commandes.length + 1,
+                ref: refCommande,
+                date: new Date().toLocaleString('fr-FR'),
+                vendeur: state.user.nom,
+                client,
+                boisson: boisson.nom,
+                quantite,
+                montant,
+                statut: 'en_attente',
+                zone,
+                paiement
+            });
+
+            // Diminuer le stock
+            boisson.stock -= quantite;
+
+            // Créer la facture
+            const numFacture = 'FAC-' + (state.factures.length + 1).toString().padStart(5, '0');
+            state.factures.push({
+                id: state.factures.length + 1,
+                num: numFacture,
+                date: new Date().toLocaleString('fr-FR'),
+                client,
+                montant,
+                paiement,
+                vendeur: state.user.nom,
+                refCommande
+            });
+
+            showNotification('✅ Rapport envoyé! Commande et facture créées automatiquement.');
+            saveData();
+            resetRapport();
+        }
+
+        function resetRapport() {
+            document.getElementById('rapport-client').value = '';
+            document.getElementById('rapport-boisson').value = '';
+            document.getElementById('rapport-quantite').value = '';
+            document.getElementById('rapport-prix').value = '';
+            document.getElementById('rapport-paiement').value = 'Espèces';
+            document.getElementById('rapport-zone').value = '';
+            render();
+        }
+
+        function updateCommandeStatus(ref, newStatus) {
+            const commande = state.commandes.find(c => c.ref === ref);
+            if (commande) {
+                commande.statut = newStatus;
+                showNotification(`Commande ${ref} mise à jour: ${newStatus}`);
+                saveData();
+            }
+        }
+
+        function deleteBoisson(id) {
+            if (confirm('Êtes-vous sûr de supprimer cette boisson ?')) {
+                state.boissons = state.boissons.filter(b => b.id !== id);
+                showNotification('Boisson supprimée !');
+                saveData();
+            }
+        }
+
+        function showAddBoisson() {
+            const nom = prompt('Nom de la boisson:');
+            if (!nom) return;
+            const casier = parseInt(prompt('Casier (ex: 12):') || 12);
+            const prixAchat = parseFloat(prompt('Prix d\'achat (F):'));
+            if (!prixAchat) return;
+            const prixVente = parseFloat(prompt('Prix de vente (F):'));
+            if (!prixVente) return;
+            const stock = parseInt(prompt('Stock initial:') || 0);
+            const emoji = prompt('Emoji (ex: 🍺):') || '🍺';
+
+            state.boissons.push({
+                id: Math.max(...state.boissons.map(b => b.id), 0) + 1,
+                nom,
+                casier,
+                prixAchat,
+                prixVente,
+                stock,
+                emoji
+            });
+
+            showNotification('Boisson ajoutée !');
+            saveData();
+        }
+
+        function showAddEmploye() {
+            const nom = prompt('Nom de l\'employé:');
+            if (!nom) return;
+            const code = prompt('Code d\'accès:');
+            if (!code) return;
+            const role = prompt('Rôle:');
+            if (!role) return;
+            const directorStr = prompt('Directeur ? (oui/non):').toLowerCase();
+            const directeur = directorStr === 'oui';
+
+            state.employes.push({
+                id: Math.max(...state.employes.map(e => e.id), 0) + 1,
+                nom,
+                code,
+                role,
+                directeur
+            });
+
+            showNotification('Employé ajouté !');
+            saveData();
+        }
+
+        function editEmploye(id) {
+            const emp = state.employes.find(e => e.id === id);
+            if (!emp) return;
+            
+            const nom = prompt('Nom:', emp.nom) || emp.nom;
+            const code = prompt('Code:', emp.code) || emp.code;
+            const role = prompt('Rôle:', emp.role) || emp.role;
+
+            state.employes = state.employes.map(e => e.id === id ? { ...e, nom, code, role } : e);
+            showNotification('Employé modifié !');
+            saveData();
+        }
+
+        function deleteEmploye(id) {
+            if (state.employes.length <= 1) {
+                showNotification('Vous devez avoir au moins 1 employé !', 'error');
+                return;
+            }
+            if (confirm('Êtes-vous sûr ?')) {
+                state.employes = state.employes.filter(e => e.id !== id);
+                showNotification('Employé supprimé !');
+                saveData();
+            }
+        }
+
+        function attachEventListeners() {}
+
+        // ============ INIT ============
+        render();
+    </script>
+</body>
+</html>
